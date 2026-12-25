@@ -1,0 +1,54 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: krikbuzz_root_dev
+      MYSQL_DATABASE: krikbuzz_live
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pkrikbuzz_root_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      PORT: 5000
+      NODE_ENV: development
+      CORS_ORIGINS: http://localhost:5173
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: root
+      MYSQL_PASSWORD: krikbuzz_root_dev
+      MYSQL_DATABASE: krikbuzz_live
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: local_docker_jwt_secret_change_me_32chars
+      ADMIN_EMAIL: admin@krikbuzz.live
+      ADMIN_PASSWORD: ChangeMeAdmin!2026
+      DEMO_FAN_EMAIL: fan@krikbuzz.live
+      DEMO_FAN_PASSWORD: ChangeMeFan!2026
+      SIMULATOR_ENABLED: "true"
+      SIMULATOR_AUTO_START: "true"
+      SIMULATOR_INTERVAL_MS: 3000
+    ports:
+      - "5000:5000"
+
+volumes:
+  mysql_data:
