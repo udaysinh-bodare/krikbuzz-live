@@ -278,8 +278,8 @@ The following demo accounts are available for evaluation.
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | YOUR_ADMIN_EMAIL | YOUR_ADMIN_PASSWORD |
-| Fan | YOUR_FAN_EMAIL | YOUR_FAN_PASSWORD |
+| Admin | admin@krikbuzz.live | Admin@123 |
+| Fan | fan@krikbuzz.live | Fan@123 |
 
 **Admin access:** Admin dashboard, user management, chat management and match controls.
 
