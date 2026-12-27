@@ -263,7 +263,7 @@ The load test connects 50 native WebSocket clients simultaneously, drives delive
 
 ---
 
-## Public Live Demo URL
+
 ## Public Live Demo
 
 - **Frontend:** https://krikbuzz-live-ten-pi.vercel.app
@@ -271,3 +271,18 @@ The load test connects 50 native WebSocket clients simultaneously, drives delive
 - **Health Check:** https://krikbuzz-live-s8u4.onrender.com/api/health
 
 The frontend is deployed on Vercel, the backend on Render, and the database uses TiDB Cloud.
+
+### Test Login Credentials
+
+The following demo accounts are available for evaluation.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | YOUR_ADMIN_EMAIL | YOUR_ADMIN_PASSWORD |
+| Fan | YOUR_FAN_EMAIL | YOUR_FAN_PASSWORD |
+
+**Admin access:** Admin dashboard, user management, chat management and match controls.
+
+**Fan access:** Live scoreboard, ball-by-ball commentary, predictions, leaderboard, fan chat and Ask the Match.
+
+These are dedicated evaluation accounts. Please do not use them for personal data or other purposes.
