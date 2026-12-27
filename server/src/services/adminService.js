@@ -199,14 +199,19 @@ export async function adminDeleteUser(targetUserId, actingAdminId) {
 }
 
 export async function adminListChats({ matchId = null, limit = 100 } = {}) {
-  const safeLimit = Math.min(300, Math.max(1, Number(limit) || 100));
+  const parsedLimit = Number(limit);
+  const safeLimit = Math.min(
+    300,
+    Math.max(1, Number.isFinite(parsedLimit) ? Math.floor(parsedLimit) : 100)
+  );
+
   const params = [];
   let where = '';
+
   if (matchId) {
     where = 'WHERE c.match_id = ?';
     params.push(matchId);
   }
-  params.push(safeLimit);
 
   const rows = await query(
     `SELECT c.id, c.match_id, c.user_id, u.name AS user_name, u.email AS user_email, u.role AS user_role, c.message, c.created_at
@@ -214,7 +219,7 @@ export async function adminListChats({ matchId = null, limit = 100 } = {}) {
      INNER JOIN users u ON u.id = c.user_id
      ${where}
      ORDER BY c.id DESC
-     LIMIT ?`,
+     LIMIT ${safeLimit}`,
     params
   );
 
@@ -253,14 +258,19 @@ export async function adminDeleteChat(chatId) {
 }
 
 export async function adminListPredictions({ matchId = null, limit = 100 } = {}) {
-  const safeLimit = Math.min(300, Math.max(1, Number(limit) || 100));
+  const parsedLimit = Number(limit);
+  const safeLimit = Math.min(
+    300,
+    Math.max(1, Number.isFinite(parsedLimit) ? Math.floor(parsedLimit) : 100)
+  );
+
   const params = [];
   let where = '';
+
   if (matchId) {
     where = 'WHERE p.match_id = ?';
     params.push(matchId);
   }
-  params.push(safeLimit);
 
   const rows = await query(
     `SELECT
@@ -270,7 +280,7 @@ export async function adminListPredictions({ matchId = null, limit = 100 } = {})
      INNER JOIN users u ON u.id = p.user_id
      ${where}
      ORDER BY p.id DESC
-     LIMIT ?`,
+     LIMIT ${safeLimit}`,
     params
   );
 
