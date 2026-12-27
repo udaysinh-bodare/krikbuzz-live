@@ -159,8 +159,8 @@ Open `http://localhost:5173`. The backend runs on `http://localhost:5000` with V
 
 ### Demo Credentials (Environment-Configured)
 Accounts are seeded from `server/.env` (never hardcoded in public signup):
-- **Admin:** `ADMIN_EMAIL` / `ADMIN_PASSWORD` (defaults in `.env.example`: `admin@krikbuzz.live` / `ChangeMeAdmin!2026`)
-- **Fan:** `DEMO_FAN_EMAIL` / `DEMO_FAN_PASSWORD` (defaults in `.env.example`: `fan@krikbuzz.live` / `ChangeMeFan!2026`)
+- **Admin:** `ADMIN_EMAIL` / `ADMIN_PASSWORD` (defaults in `.env.example`: `admin@krikbuzz.live` / `Admin@123`)
+- **Fan:** `DEMO_FAN_EMAIL` / `DEMO_FAN_PASSWORD` (defaults in `.env.example`: `fan@krikbuzz.live` / `Fan@123`)
 
 > Always override passwords and `JWT_SECRET` in production deployments!
 
@@ -264,4 +264,10 @@ The load test connects 50 native WebSocket clients simultaneously, drives delive
 ---
 
 ## Public Live Demo URL
-*Pending deployment credentials — configure TiDB Cloud, Render, and Vercel using the steps above to publish the live URL.*
+## Public Live Demo
+
+- **Frontend:** https://krikbuzz-live-ten-pi.vercel.app
+- **Backend API:** https://krikbuzz-live-s8u4.onrender.com
+- **Health Check:** https://krikbuzz-live-s8u4.onrender.com/api/health
+
+The frontend is deployed on Vercel, the backend on Render, and the database uses TiDB Cloud.
