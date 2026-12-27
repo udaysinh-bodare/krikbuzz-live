@@ -4,17 +4,24 @@ import { AppError } from '../utils/AppError.js';
 import { moderateChatMessage } from './aiService.js';
 import { getMatchRow } from './matchService.js';
 
+
 export async function getRecentChats(matchId, limit = 60) {
   await getMatchRow(matchId);
-  const safeLimit = Math.min(200, Math.max(1, Number(limit) || 60));
+
+  const parsedLimit = Number(limit);
+  const safeLimit = Math.min(
+    200,
+    Math.max(1, Number.isFinite(parsedLimit) ? Math.floor(parsedLimit) : 60)
+  );
+
   const rows = await query(
     `SELECT c.id, c.match_id, c.user_id, u.name AS user_name, u.role AS user_role, c.message, c.created_at
      FROM chats c
      INNER JOIN users u ON u.id = c.user_id
      WHERE c.match_id = ?
      ORDER BY c.id DESC
-     LIMIT ?`,
-    [matchId, safeLimit]
+     LIMIT ${safeLimit}`,
+    [matchId]
   );
 
   return rows.reverse().map((r) => ({
@@ -27,6 +34,7 @@ export async function getRecentChats(matchId, limit = 60) {
     createdAt: r.created_at instanceof Date ? r.created_at.toISOString() : r.created_at,
   }));
 }
+
 
 export async function postChatMessage({ matchId, user, text }) {
   await getMatchRow(matchId);

@@ -140,13 +140,22 @@ export async function getMatchDetails(matchId) {
 
 export async function getBallsSince(matchId, since = 0, limit = 500) {
   await getMatchRow(matchId);
-  const safeSince = Math.max(0, Number.isFinite(Number(since)) ? Math.floor(Number(since)) : 0);
-  const safeLimit = Math.min(2000, Math.max(1, Number(limit) || 500));
+
+  const safeSince = Math.max(
+    0,
+    Number.isFinite(Number(since)) ? Math.floor(Number(since)) : 0
+  );
+
+  const parsedLimit = Number(limit);
+  const safeLimit = Math.min(
+    2000,
+    Math.max(1, Number.isFinite(parsedLimit) ? Math.floor(parsedLimit) : 500)
+  );
 
   const rows = await query(
-    'SELECT * FROM balls WHERE match_id = ? AND seq > ? ORDER BY seq ASC LIMIT ?',
-    [matchId, safeSince, safeLimit]
-  );
+  `SELECT * FROM balls WHERE match_id = ? AND seq > ? ORDER BY seq ASC LIMIT ${safeLimit}`,
+  [matchId, safeSince]
+);
   return rows.map(formatBallEvent);
 }
 
